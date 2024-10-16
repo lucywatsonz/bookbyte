@@ -1,0 +1,1 @@
+help:\n\t@echo 'BookByte helpers'\nlint:\n\t@echo 'flake8 would run here'\ntest:\n\t@echo 'pytest -q'\n
