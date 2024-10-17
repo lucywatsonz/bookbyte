@@ -1,1 +1,2 @@
 package = 'bookbyte'
+[project]\nname = 'bookbyte'\nversion = '0.0.1'\nrequires-python = '>=3.9'\n[project.scripts]\nbookbyte = 'bookbyte.cli:main'\n
