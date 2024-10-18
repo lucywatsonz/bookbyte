@@ -8,3 +8,8 @@ Examples:
 - Add: bookbyte/cli.py add-reading 'The Pragmatic Programmer' --author 'Andrew Hunt'
 - List: bookbyte/cli.py ls-reading
 - Move: bookbyte/cli.py move reading finished 1
+
+## Roadmap
+- Export to Markdown
+- Simple search
+- Tagging
