@@ -17,8 +17,8 @@ def save(db):
 def now():
     return datetime.datetime.now().isoformat(timespec='seconds')
 
-def add(db, shelf, title, author=None):
-    item = {'title': title, 'author': author, 'added_at': now()}
+def add(db, shelf, title, author=None, note=None):
+    item = {'title': title, 'author': author, 'note': note, 'added_at': now()}
     db[shelf].append(item)
 
 def list_(db, shelf):
@@ -39,6 +39,7 @@ def parse():
         sp = sub.add_parser(f'add-{shelf}')
         sp.add_argument('title')
         sp.add_argument('--author')
+        sp.add_argument('--note')
     for shelf in ('reading','finished','wishlist'):
         sub.add_parser(f'ls-{shelf}')
     mv = sub.add_parser('move')
@@ -52,7 +53,7 @@ def main():
     db = load()
     if args.cmd.startswith('add-'):
         shelf = args.cmd.split('-',1)[1]
-        add(db, shelf, args.title, args.author)
+        add(db, shelf, args.title, args.author, getattr(args,'note',None))
         save(db)
     elif args.cmd.startswith('ls-'):
         shelf = args.cmd.split('-',1)[1]
