@@ -4,3 +4,7 @@ AGENTS.md
 .DS_Store
 *.log
 .venv/
+
+# Editor config
+.idea/
+.vscode/
